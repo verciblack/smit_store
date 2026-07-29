@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Put } from '@nestjs/common';
 import { ChecksService } from './checks.service';
 
 import { CreateCheckDto } from './dto/create-check.dto';
@@ -11,6 +11,34 @@ export class ChecksController {
   createCheck(@Body() createCheckDto: CreateCheckDto){
     return this.checksService.createCheck(createCheckDto);
   }
+
+  @Get()
+  getAllCheck(){
+    return this.checksService.getAllCheck()
+  }
+
+  @Get(':id')
+  getCheckByIf(@Param('id') id:string){
+    return this.checksService.getCheckById(id)
+  }
+
+
+ 
+  @Put(':id')
+  updateCheckPut(@Param('id') id: string, @Body() updateCheckDto: CreateCheckDto) {
+    return this.checksService.updateCheck(id, updateCheckDto);
+  }
+
+  @Delete(':id')
+  removeCheck(@Param('id') id: string) {
+    return this.checksService.removeCheck(id);
+  }
+
+
+
+
+
+
 }
 
 //   @Get()

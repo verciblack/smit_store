@@ -4,9 +4,10 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ChecksModule } from './checks/checks.module';
+import { AuthsModule } from './auth/auth.module';
 
 @Module({
-  imports: [ChecksModule,
+  imports: [
     TypeOrmModule.forRoot({
       type: 'mysql',
       host: 'localhost',
@@ -19,6 +20,7 @@ import { ChecksModule } from './checks/checks.module';
       synchronize: true,
     }),
     ChecksModule,
+  AuthsModule
   ],
   controllers: [AppController,],
   providers: [AppService,],
