@@ -1,9 +1,11 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Put } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Put, UseGuards } from '@nestjs/common';
 import { ChecksService } from './checks.service';
 
 import { CreateCheckDto } from './dto/create-check.dto';
+import { AuthGuard } from '@nestjs/passport';
 
 @Controller('checks')
+@UseGuards(AuthGuard())
 export class ChecksController {
   constructor(private readonly checksService: ChecksService) {}
 
@@ -41,23 +43,3 @@ export class ChecksController {
 
 }
 
-//   @Get()
-//   findAll() {
-//     return this.checksService.findAll();
-//   }
-
-//   @Get(':id')
-//   findOne(@Param('id') id: string) {
-//     return this.checksService.findOne(+id);
-//   }
-
-//   @Patch(':id')
-//   update(@Param('id') id: string, @Body() updateCheckDto: UpdateCheckDto) {
-//     return this.checksService.update(+id, updateCheckDto);
-//   }
-
-//   @Delete(':id')
-//   remove(@Param('id') id: string) {
-//     return this.checksService.remove(+id);
-//   }
-// }
